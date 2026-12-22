@@ -21,10 +21,10 @@
  OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
  THE SOFTWARE.
 */
-import { ANDROID, JSB } from 'internal:constants';
+import { JSB } from 'internal:constants';
 import { Texture2D } from '../../../asset/assets';
 import { WrapMode } from '../../../asset/assets/asset-enum';
-import { cclegacy, Color, Rect, Vec2 } from '../../../core';
+import { cclegacy, Color, Rect, sys, Vec2 } from '../../../core';
 import { logID, warnID } from '../../../core/platform';
 import { SpriteFrame } from '../../assets';
 import { FontLetterDefinition } from '../../assets/bitmap-font';
@@ -197,7 +197,9 @@ export class TextProcessing {
         }
 
         style.actualFontSize = style.fontSize * this._fontScale;
-        if (ANDROID) {
+        // JSB keeps web builds on Android phones out, as the ANDROID constant did; the platform is asked at run time
+        // because one native build serves Android and iOS.
+        if (JSB && sys.platform === sys.Platform.ANDROID) {
             // Android restriction only accepts integer font sizes
             style.actualFontSize = Math.floor(style.actualFontSize);
             this._fontScale = style.actualFontSize / style.fontSize;
